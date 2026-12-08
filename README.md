@@ -1,3 +1,3 @@
-# Godot Sky++
-
-This is a public repository of the Sky++ shader project for Godot 4+.
+theodores thingy
+its a game of some sort im working on rn
+it has 3 compleated "levels" and 1 being worked on at the time im editing this
