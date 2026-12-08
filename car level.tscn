@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://cqgnx7rbch2wa"]
+
+[ext_resource type="PackedScene" uid="uid://bmyyakf0namy5" path="res://car.tscn" id="1_thxns"]
+[ext_resource type="Script" uid="uid://dviuwaed3ykhf" path="res://norotoato.gd" id="2_5ktbm"]
+[ext_resource type="PackedScene" uid="uid://daho3grgmkgxf" path="res://direction_arrow.glb" id="3_7y5oy"]
+[ext_resource type="PackedScene" uid="uid://disgwa4e3tyc0" path="res://test_playground-col.glb" id="3_c0rmr"]
+[ext_resource type="Script" uid="uid://cne7hpape2gw2" path="res://direction_arrow.gd" id="4_7y5oy"]
+[ext_resource type="PackedScene" uid="uid://bula30c0fue0e" path="res://wuhu_island.glb" id="4_fregn"]
+[ext_resource type="Shader" uid="uid://dp2ym7f3pker6" path="res://wingdinggaster.gdshader" id="7_c6a8h"]
+[ext_resource type="Script" uid="uid://cpitpnv2mpxcm" path="res://BACK TO 2D.gd" id="8_fqyon"]
+[ext_resource type="Shader" uid="uid://bwxuegkt2gmnv" path="res://wingdinggaster2.gdshader" id="8_rqcw3"]
+[ext_resource type="PackedScene" uid="uid://c5jv1nwwmrddf" path="res://scenes/World.tscn" id="9_c6a8h"]
+[ext_resource type="Script" uid="uid://cw41b4c7tm4he" path="res://color_rect.gd" id="12_0w2wc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fqyon"]
+render_priority = 2
+shader = ExtResource("7_c6a8h")
+shader_parameter/scale = 15.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_fqyon"]
+lightmap_size_hint = Vector2i(15, 7)
+material = SubResource("ShaderMaterial_fqyon")
+uv2_padding = 0.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0w2wc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0w2wc"]
+render_priority = 0
+shader = ExtResource("8_rqcw3")
+shader_parameter/scale = 15.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_0w2wc"]
+material = SubResource("ShaderMaterial_0w2wc")
+flip_faces = true
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_c0rmr"]
+
+[sub_resource type="Curve3D" id="Curve3D_c6a8h"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 6.75702, -6.17903, 9.37897, 0, 0, 0, 0, 0, 0, 18.2647, -6.17903, 32.3597, 0, 0, 0, 0, 0, 0, 58.869, -6.17903, 57.694, 0, 0, 0, 0, 0, 0, 129.814, -6.17903, 48.5628, 0, 0, 0, 0, 0, 0, 253.755, -6.17903, 51.8143, 0, 0, 0, 0, 0, 0, 356.3, -0.801575, 51.7361, 0, 0, 0, 0, 0, 0, 407.491, 7.81334, 19.9526, 0, 0, 0, 0, 0, 0, 457.32, 24.2145, -25.7551, 0, 0, 0, 0, 0, 0, 507.118, 37.2905, -80.2415, 0, 0, 0, 0, 0, 0, 559.494, 20.4163, -130.701, 0, 0, 0, 0, 0, 0, 650.498, 4.33563, -201.362, 0, 0, 0, 0, 0, 0, 752.381, 1.53419, -253.45, 0, 0, 0, 0, 0, 0, 842.738, 4.86912, -301.098, 0, 0, 0, 0, 0, 0, 956.202, 0.808006, -301.558, 0, 0, 0, 0, 0, 0, 1036.14, 9.79968, -400.338, 0, 0, 0, 0, 0, 0, 1042.13, 18.3845, -499.556, 0, 0, 0, 0, 0, 0, 1046.11, 31.7826, -643.004, 0, 0, 0, 0, 0, 0, 1045.3, 34.6043, -683.88, 0, 0, 0, 0, 0, 0, 1039.45, 37.1578, -743.967, 0, 0, 0, 0, 0, 0, 1026.9, 42.2178, -799.382, 0, 0, 0, 0, 0, 0, 987.344, 49.9184, -901.404, 0, 0, 0, 0, 0, 0, 936.31, 56.8455, -982.495, 0, 0, 0, 0, 0, 0, 902.531, 58.8043, -1018.7, 0, 0, 0, 0, 0, 0, 859.271, 64.8652, -1064.37, 0, 0, 0, 0, 0, 0, 811.022, 73.5637, -1205.58, 0, 0, 0, 0, 0, 0, 747.826, 67.3166, -1285.22, 0, 0, 0, 0, 0, 0, 587.396, 44.8286, -1303.41, 0, 0, 0, 0, 0, 0, 480.518, 46.9388, -1292.29, 0, 0, 0, 0, 0, 0, 367.215, 45.8983, -1310.8, 0, 0, 0, 0, 0, 0, 259.978, 41.4161, -1336.48, 0, 0, 0, 0, 0, 0, 173.265, 44.0153, -1288.47, 0, 0, 0, 0, 0, 0, 67.5615, 53.2261, -1289.13, 0, 0, 0, 0, 0, 0, -70.3375, 41.5826, -1313.46, 0, 0, 0, 0, 0, 0, -253.474, 54.6818, -1310.03, 0, 0, 0, 0, 0, 0, -342.337, 77.5804, -1233.4, 0, 0, 0, 0, 0, 0, -319.345, 93.2859, -1128.54, 0, 0, 0, 0, 0, 0, -311.661, 95.1214, -1086.16, 0, 0, 0, 0, 0, 0, -321.204, 93.1171, -1004.96, 0, 0, 0, 0, 0, 0, -349.6, 90.5011, -900.304, 0, 0, 0, 0, 0, 0, -356.571, 84.7575, -854.426, 0, 0, 0, 0, 0, 0, -365.941, 81.3486, -836.726, 0, 0, 0, 0, 0, 0, -353.447, 84.8577, -817.986, 0, 0, 0, 0, 0, 0, -341.995, 84.9922, -794.387, 0, 0, 0, 0, 0, 0, -340.44, 89.3751, -751.506, 0, 0, 0, 0, 0, 0, -342.639, 94.4424, -716.624, 0, 0, 0, 0, 0, 0, -342.639, 95.2301, -694.76, 0, 0, 0, 0, 0, 0, -367.915, 97.702, -671.383, 0, 0, 0, 0, 0, 0, -379.714, 100.488, -638.413, 0, 0, 0, 0, 0, 0, -384.492, 100.407, -606.447),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 49
+
+[node name="Node3D" type="Node3D" unique_id=516421446]
+
+[node name="Node3D" parent="." unique_id=2094380561 instance=ExtResource("1_thxns")]
+transform = Transform3D(-0.0404283, 0, -0.999182, 0, 1, 0, 0.999182, 0, -0.0404283, -6.6647, -78.6588, 359.96)
+
+[node name="Node3D" type="Node3D" parent="Node3D" unique_id=1030233833]
+script = ExtResource("2_5ktbm")
+
+[node name="Sketchfab_Scene" parent="Node3D/Node3D" unique_id=133071410 node_paths=PackedStringArray("path") instance=ExtResource("3_7y5oy")]
+transform = Transform3D(-1.49012e-08, 0, 0.34, 0, 0.34, 0, -0.34, 0, -1.49012e-08, 0, 1.21236, 0)
+script = ExtResource("4_7y5oy")
+path = NodePath("../../../Path3D")
+
+[node name="test_playground-col" parent="." unique_id=1442229190 instance=ExtResource("3_c0rmr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.00372, -228.469, 17.8756)
+
+[node name="wuhu-col" parent="." unique_id=662703692 instance=ExtResource("4_fregn")]
+transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, 369.321, -91.5174, 50.3989)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="wuhu-col" unique_id=1094334430]
+transform = Transform3D(2.255, 0, 0, 0, 2.255, 0, 0, 0, 2.255, -30.151, 5.12743, -12.0068)
+mesh = SubResource("SphereMesh_fqyon")
+
+[node name="Area3D" type="Area3D" parent="wuhu-col/MeshInstance3D" unique_id=2142246527]
+script = ExtResource("8_fqyon")
+next_scene_path = "uid://bvmq863t14o65"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wuhu-col/MeshInstance3D/Area3D" unique_id=4842299]
+shape = SubResource("SphereShape3D_0w2wc")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="wuhu-col" unique_id=1211969875]
+transform = Transform3D(2.255, 0, 0, 0, 2.255, 0, 0, 0, 2.255, -30.1498, 5.14111, -12.0082)
+mesh = SubResource("SphereMesh_0w2wc")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=638201601]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1310872126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -91.4933, 1185.05)
+shape = SubResource("WorldBoundaryShape3D_c0rmr")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=81109792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.11472, -71.8289, 359.956)
+curve = SubResource("Curve3D_c6a8h")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=1906671523]
+transform = Transform3D(-0.89415807, 0, -0.4477528, 0, 1, 0, 0.4477528, 0, -0.89415807, 6.75702, -6.17903, 9.37897)
+tilt_enabled = false
+
+[node name="World" parent="." unique_id=974977225 instance=ExtResource("9_c6a8h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114.199, 4.95886, 11.7637)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2059844889]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1492541440]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+script = ExtResource("12_0w2wc")
+
+[connection signal="area_shape_entered" from="wuhu-col/MeshInstance3D/Area3D" to="wuhu-col/MeshInstance3D/Area3D" method="_on_area_shape_entered"]

@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://c5jv1nwwmrddf"]
+
+[ext_resource type="Script" uid="uid://bfj34xin564ni" path="res://scripts/world.gd" id="1_kqs1s"]
+[ext_resource type="PackedScene" uid="uid://22jq2ny5boyj" path="res://Sky.tscn" id="2_32lhk"]
+[ext_resource type="Material" uid="uid://7wuop4abysij" path="res://materials/SkyMaterial.tres" id="2_d1c63"]
+
+[sub_resource type="Sky" id="Sky_kqs1s"]
+sky_material = ExtResource("2_d1c63")
+process_mode = 2
+
+[sub_resource type="Environment" id="Environment_1lgw5"]
+background_mode = 2
+sky = SubResource("Sky_kqs1s")
+ambient_light_color = Color(0.933594, 0.846958, 0.800123, 1)
+ambient_light_sky_contribution = 0.933077
+ambient_light_energy = 0.0
+tonemap_mode = 3
+glow_enabled = true
+
+[node name="World" type="Node3D"]
+script = ExtResource("1_kqs1s")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1lgw5")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.886867, 0.462027, 0, -0.462027, 0.886867, 0, 0, 0)
+light_color = Color(1, 0.886177, 0.793626, 1)
+light_angular_distance = 1.5
+shadow_enabled = true
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.16095, -0.522791, 0.837129, 0.0872591, 0.852403, 0.515553, -0.983098, -0.00993116, 0.182813, 0, 0, 0)
+light_energy = 0.6
+light_angular_distance = 21.1
+light_cull_mask = 4293918720
+
+[node name="Moon2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.0717159, -0.596674, 0.799273, 0.268607, 0.760179, 0.59159, -0.960576, 0.257116, 0.105753, 0, 0, 0)
+light_color = Color(0.886719, 0.486142, 0.432968, 1)
+light_energy = 0.6
+light_angular_distance = 66.43
+light_cull_mask = 4293918720
+
+[node name="Sky" parent="." node_paths=PackedStringArray("environment", "sun") instance=ExtResource("2_32lhk")]
+time_of_day = 1.0
+latitude = 0.0
+environment = NodePath("../WorldEnvironment")
+sun = NodePath("../Sun")

@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://cfhhw7vfspddm"]
+
+[ext_resource type="FontFile" uid="uid://bmem3tnhgfw2l" path="res://determination.ttf" id="1_jrhho"]
+
+[resource]
+font = ExtResource("1_jrhho")
+font_size = 100

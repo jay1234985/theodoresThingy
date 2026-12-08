@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://kuq3rd6dm7s5"]
+
+[ext_resource type="Script" uid="uid://sfxippnrl726" path="res://gpu_particles_2d.gd" id="1_2j51h"]
+
+[sub_resource type="Gradient" id="Gradient_h2clf"]
+offsets = PackedFloat32Array(0, 0.780488, 0.97561)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_q51th"]
+gradient = SubResource("Gradient_h2clf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h2clf"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(10, 0, 0)
+spread = 5.0
+initial_velocity_min = 200.0
+initial_velocity_max = 250.0
+gravity = Vector3(0, 98, 0)
+linear_accel_min = 100.0
+linear_accel_max = 100.0
+color = Color(1, 0.8965, 0.77, 1)
+color_ramp = SubResource("GradientTexture1D_q51th")
+collision_mode = 1
+collision_friction = 0.42
+collision_bounce = 0.0
+
+[node name="GPUParticles2D" type="GPUParticles2D"]
+emitting = false
+amount = 100
+one_shot = true
+explosiveness = 1.0
+trail_sections = 2
+trail_section_subdivisions = 1
+process_material = SubResource("ParticleProcessMaterial_h2clf")
+script = ExtResource("1_2j51h")

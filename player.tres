@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3 uid="uid://ccs3ytrf6y8ld"]
+
+[ext_resource type="Texture2D" uid="uid://sqrr76twgow4" path="res://guy.webp" id="1_uqo4n"]
+[ext_resource type="Texture2D" uid="uid://gvj8xdoa0iwn" path="res://pngaaa.com-4065293.png" id="2_3iybd"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_uqo4n")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3iybd")
+}],
+"loop": true,
+"name": &"pocket sand",
+"speed": 5.0
+}]

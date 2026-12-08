@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://h03e4q34pnnf"]
+
+[ext_resource type="Texture2D" uid="uid://osjg43xd38vh" path="res://level_select_screen.png" id="1_lmhjs"]
+[ext_resource type="Script" uid="uid://cu5241lw6ioxv" path="res://container.gd" id="2_1iyaf"]
+[ext_resource type="PackedScene" uid="uid://bbm7wtkl5612g" path="res://temp.tscn" id="3_1wnlg"]
+[ext_resource type="PackedScene" uid="uid://cydqx66kqbake" path="res://level 2.tscn" id="4_8qr5y"]
+[ext_resource type="PackedScene" uid="uid://xcfxcqgn2qdn" path="res://2-3 level tranision.tscn" id="5_05pd3"]
+[ext_resource type="PackedScene" uid="uid://c3vcrav3rs04q" path="res://level 4.tscn" id="6_1iyaf"]
+[ext_resource type="Texture2D" uid="uid://bt4jd5awjts3f" path="res://button.png" id="6_hhsoe"]
+[ext_resource type="Texture2D" uid="uid://b1667q4pacdvp" path="res://button hilight.png" id="8_1wnlg"]
+
+[node name="level select" type="Node2D" unique_id=1026541195]
+
+[node name="LevelSelectScreen" type="Sprite2D" parent="." unique_id=856878651]
+texture = ExtResource("1_lmhjs")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=323235635]
+
+[node name="Container" type="GridContainer" parent="." unique_id=552187203]
+offset_left = -368.0
+offset_top = -148.0
+offset_right = 250.0
+offset_bottom = 243.0
+columns = 5
+script = ExtResource("2_1iyaf")
+levels = Dictionary[String, PackedScene]({
+"level 1": ExtResource("3_1wnlg"),
+"level 2": ExtResource("4_8qr5y"),
+"level 3": ExtResource("5_05pd3"),
+"unfinished level 4": ExtResource("6_1iyaf")
+})
+button_texture = ExtResource("6_hhsoe")
+button_focused_texture = ExtResource("8_1wnlg")
+starting_level_name = "level 1"

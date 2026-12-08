@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://k52mj3tw1rh8"]
+
+[ext_resource type="Script" uid="uid://bigi11kes8cin" path="res://player_but_better.gd" id="1_adyso"]
+[ext_resource type="Texture2D" uid="uid://cu8vqwanswnok" path="res://walls.png" id="2_adyso"]
+[ext_resource type="Texture2D" uid="uid://bt6gclhw0i3dy" path="res://heart_real.webp" id="2_kc2lj"]
+[ext_resource type="Texture2D" uid="uid://d5fqo40lt7jc" path="res://heart_dead.webp" id="3_4quoc"]
+[ext_resource type="Texture2D" uid="uid://sqrr76twgow4" path="res://guy.webp" id="3_cjk4q"]
+[ext_resource type="Script" uid="uid://dyjr7c8ub0801" path="res://sprite_handler3.gd" id="4_7r871"]
+[ext_resource type="Texture2D" uid="uid://cvxatw3sq64cm" path="res://pocket sand body.png" id="4_bkwxs"]
+[ext_resource type="Texture2D" uid="uid://bdb03ival0qv3" path="res://kindpng_533636.png" id="5_7r871"]
+[ext_resource type="Texture2D" uid="uid://d0e77u4h8cayx" path="res://kindpng_5537435.png" id="6_baxaa"]
+[ext_resource type="Texture2D" uid="uid://bxn6jgv7dcfwr" path="res://guy climb.png" id="7_7r871"]
+[ext_resource type="Texture2D" uid="uid://c1tfesc7gfg2r" path="res://kindpng_2421970.png" id="7_kc2lj"]
+[ext_resource type="Script" uid="uid://ca1quxdtnnd4v" path="res://node_2d.gd" id="9_m8a1u"]
+[ext_resource type="Texture2D" uid="uid://dcf8e58mrdj4m" path="res://pocket sand hand.png" id="10_rmu40"]
+[ext_resource type="Script" uid="uid://cjg7ifcwnsyfg" path="res://controller_helper.gd" id="12_baxaa"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_njxle"]
+radius = 7.0
+height = 40.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ovtm7"]
+radius = 3.0
+height = 26.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4quoc"]
+atlas = ExtResource("2_adyso")
+region = Rect2(0, 0, 16.3036, 16.1357)
+
+[sub_resource type="Curve" id="Curve_m8a1u"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1.1323), 0.0, 0.0, 0, 0, Vector2(0.852041, 0.712062), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_q13i1"]
+curve = SubResource("Curve_m8a1u")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rmu40"]
+particle_flag_disable_z = true
+direction = Vector3(-1, 0, 0)
+spread = 15.0
+initial_velocity_min = 3.0
+initial_velocity_max = 75.0
+gravity = Vector3(0, 100, 0)
+scale_min = 0.1
+scale_max = 0.3
+scale_over_velocity_max = 100.0
+scale_over_velocity_curve = SubResource("CurveTexture_q13i1")
+collision_mode = 2
+
+[node name="player but better" type="CharacterBody2D" unique_id=1302984193 node_paths=PackedStringArray("heart_container", "run_particals", "climbDetector", "spritehandler", "camera") groups=["player"]]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_adyso")
+heart_container = NodePath("Camera2D/CanvasLayer/heart_container")
+heart_image = ExtResource("2_kc2lj")
+dead_heart_image = ExtResource("3_4quoc")
+run_particals = NodePath("sprite handler/GPUParticles2D")
+climbDetector = NodePath("sprite handler/climb detector")
+spritehandler = NodePath("sprite handler")
+camera = NodePath("Camera2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=80876582]
+position = Vector2(0, -10)
+shape = SubResource("CapsuleShape2D_njxle")
+
+[node name="controller helper" type="Node2D" parent="." unique_id=605659812 node_paths=PackedStringArray("follow_target")]
+position = Vector2(0, 91)
+scale = Vector2(1, 1e-05)
+script = ExtResource("12_baxaa")
+follow_target = NodePath("../Node2D")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1039523575]
+position = Vector2(0, -23)
+script = ExtResource("9_m8a1u")
+
+[node name="pocket sand2" type="Sprite2D" parent="Node2D" unique_id=1791643505]
+visible = false
+position = Vector2(13, 0)
+scale = Vector2(0.0431717, 0.0300921)
+texture = ExtResource("10_rmu40")
+
+[node name="RayCast2D" type="RayCast2D" parent="Node2D" unique_id=1999525349]
+target_position = Vector2(120, 0)
+collision_mask = 7
+
+[node name="sprite handler" type="Node2D" parent="." unique_id=1749398188]
+position = Vector2(0, 10)
+script = ExtResource("4_7r871")
+
+[node name="climb detector" type="Area2D" parent="sprite handler" unique_id=1787472395]
+position = Vector2(0, -10)
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sprite handler/climb detector" unique_id=158275340]
+position = Vector2(7, -8)
+shape = SubResource("CapsuleShape2D_ovtm7")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="sprite handler" unique_id=980661890]
+position = Vector2(-5, -2)
+rotation = 0.610865
+scale = Vector2(1.035, 1.035)
+texture = SubResource("AtlasTexture_4quoc")
+randomness = 1.0
+collision_base_size = 0.1
+process_material = SubResource("ParticleProcessMaterial_rmu40")
+
+[node name="Guy" type="Sprite2D" parent="sprite handler" unique_id=325369815]
+position = Vector2(0.28, -21.1058)
+scale = Vector2(-0.12, 0.0668526)
+texture = ExtResource("3_cjk4q")
+
+[node name="GuyClimb" type="Sprite2D" parent="sprite handler" unique_id=831234974]
+visible = false
+position = Vector2(2.9999995, -21.000008)
+scale = Vector2(0.2, 0.1)
+texture = ExtResource("7_7r871")
+
+[node name="pocket sand" type="Sprite2D" parent="sprite handler" unique_id=1162228258]
+visible = false
+position = Vector2(8.28, -19.5466)
+scale = Vector2(0.0431717, 0.0300921)
+texture = ExtResource("4_bkwxs")
+
+[node name="jump up" type="Sprite2D" parent="sprite handler" unique_id=1557479588]
+visible = false
+position = Vector2(-2, -24)
+scale = Vector2(-0.0115858, 0.00904953)
+texture = ExtResource("5_7r871")
+
+[node name="jump down" type="Sprite2D" parent="sprite handler" unique_id=1572971522]
+visible = false
+position = Vector2(4.47035e-07, -23)
+rotation = 0.420624
+scale = Vector2(0.0383451, 0.0431894)
+texture = ExtResource("6_baxaa")
+
+[node name="jump down2" type="Sprite2D" parent="sprite handler" unique_id=2086793803]
+visible = false
+position = Vector2(0, -19)
+scale = Vector2(0.0622463, 0.0431894)
+texture = ExtResource("7_kc2lj")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=64273]
+zoom = Vector2(3.58, 3.58)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=2868181]
+
+[node name="heart_container" type="HBoxContainer" parent="Camera2D/CanvasLayer" unique_id=827954243]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1220695959]
+position = Vector2(0, 10)
+target_position = Vector2(0, -22)
+collision_mask = 6

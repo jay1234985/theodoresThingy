@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cuv4rona1w7dk"]
+
+[ext_resource type="Texture2D" uid="uid://c5u8n1umb0wq8" path="res://title screen.png" id="1_ak2if"]
+[ext_resource type="Texture2D" uid="uid://bt4jd5awjts3f" path="res://button.png" id="2_ig5kc"]
+[ext_resource type="Script" uid="uid://b53at3i7repph" path="res://level_select_button.gd" id="3_hafda"]
+[ext_resource type="Script" uid="uid://bl1kdti0cdrnq" path="res://play.gd" id="3_ig5kc"]
+[ext_resource type="Texture2D" uid="uid://b1667q4pacdvp" path="res://button hilight.png" id="3_tpml5"]
+[ext_resource type="LabelSettings" uid="uid://cj87fg8n75kls" path="res://text.tres" id="4_05l2w"]
+
+[node name="title screen" type="Node2D" unique_id=2106371043]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=854402129]
+
+[node name="TitleScreen" type="Sprite2D" parent="." unique_id=477014507]
+texture = ExtResource("1_ak2if")
+
+[node name="level select" type="TextureButton" parent="TitleScreen" unique_id=1055191129]
+offset_left = 385.0
+offset_top = 133.0
+offset_right = 563.0
+offset_bottom = 224.0
+focus_neighbor_left = NodePath("../TextureButton2")
+focus_neighbor_right = NodePath("../TextureButton2")
+focus_behavior_recursive = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_ig5kc")
+texture_focused = ExtResource("3_tpml5")
+stretch_mode = 0
+script = ExtResource("3_hafda")
+
+[node name="Label" type="Label" parent="TitleScreen/level select" unique_id=265794304]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 7.0
+offset_right = 162.0
+offset_bottom = 84.0
+text = "level 
+select"
+label_settings = ExtResource("4_05l2w")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureButton2" type="TextureButton" parent="TitleScreen" unique_id=578402053]
+self_modulate = Color(0, 1, 0, 1)
+offset_left = 189.0
+offset_top = 136.0
+offset_right = 367.0
+offset_bottom = 227.0
+focus_neighbor_left = NodePath("../level select")
+focus_neighbor_right = NodePath("../level select")
+focus_behavior_recursive = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_ig5kc")
+texture_focused = ExtResource("3_tpml5")
+stretch_mode = 0
+script = ExtResource("3_ig5kc")
+
+[node name="Label" type="Label" parent="TitleScreen/TextureButton2" unique_id=927888911]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 16.0
+offset_right = 135.0
+offset_bottom = 70.0
+mouse_filter = 1
+text = "play"
+label_settings = ExtResource("4_05l2w")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="TitleScreen/level select" to="TitleScreen/level select" method="_on_pressed"]
+[connection signal="pressed" from="TitleScreen/TextureButton2" to="TitleScreen/TextureButton2" method="_on_pressed"]

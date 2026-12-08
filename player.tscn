@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://c2f48dym85bqk"]
+
+[ext_resource type="Script" uid="uid://o4btn6vi6u7n" path="res://character_body_2d.gd" id="1_hqtel"]
+[ext_resource type="PackedScene" uid="uid://35q2d43u4n8t" path="res://cpu_particles_2d.tscn" id="2_sweqy"]
+[ext_resource type="PackedScene" uid="uid://kuq3rd6dm7s5" path="res://gpu_particles_2d.tscn" id="3_2hs0m"]
+[ext_resource type="Script" uid="uid://ca1quxdtnnd4v" path="res://node_2d.gd" id="4_1jxqw"]
+[ext_resource type="Script" uid="uid://cvq6xcor4ntuw" path="res://sprite_handler.gd" id="4_dw050"]
+[ext_resource type="Texture2D" uid="uid://b7pspxiluexiu" path="res://textbox.png" id="4_ivps1"]
+[ext_resource type="Script" uid="uid://cjg7ifcwnsyfg" path="res://controller_helper.gd" id="4_q13i1"]
+[ext_resource type="Texture2D" uid="uid://sqrr76twgow4" path="res://guy.webp" id="5_b26j0"]
+[ext_resource type="Texture2D" uid="uid://dcf8e58mrdj4m" path="res://pocket sand hand.png" id="5_dw050"]
+[ext_resource type="Script" uid="uid://d00t47h32ivwr" path="res://text.gd" id="5_u1c27"]
+[ext_resource type="FontFile" uid="uid://cpyetpcprsho3" path="res://VCR_OSD_MONO_1.001.ttf" id="5_urp6f"]
+[ext_resource type="Script" uid="uid://bn7ylwvk6exqw" path="res://sprite_handler_2.gd" id="6_bwjto"]
+[ext_resource type="Texture2D" uid="uid://gvj8xdoa0iwn" path="res://pngaaa.com-4065293.png" id="6_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://cvxatw3sq64cm" path="res://pocket sand body.png" id="8_b26j0"]
+[ext_resource type="Texture2D" uid="uid://bdb03ival0qv3" path="res://kindpng_533636.png" id="9_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://d0e77u4h8cayx" path="res://kindpng_5537435.png" id="10_ivps1"]
+[ext_resource type="Texture2D" uid="uid://c1tfesc7gfg2r" path="res://kindpng_2421970.png" id="10_nvl01"]
+[ext_resource type="Texture2D" uid="uid://cu8vqwanswnok" path="res://walls.png" id="15_op7ga"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q51th"]
+size = Vector2(14, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pylmc"]
+size = Vector2(148.92, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q13i1"]
+atlas = ExtResource("15_op7ga")
+region = Rect2(0, 0, 16.3036, 16.1357)
+
+[sub_resource type="Curve" id="Curve_op7ga"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1.1323), 0.0, 0.0, 0, 0, Vector2(0.852041, 0.712062), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_pylmc"]
+curve = SubResource("Curve_op7ga")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pylmc"]
+particle_flag_disable_z = true
+direction = Vector3(-1, 0, 0)
+spread = 15.0
+initial_velocity_min = 3.0
+initial_velocity_max = 75.0
+gravity = Vector3(0, 100, 0)
+scale_min = 0.1
+scale_max = 0.3
+scale_over_velocity_max = 100.0
+scale_over_velocity_curve = SubResource("CurveTexture_pylmc")
+collision_mode = 2
+
+[sub_resource type="Gradient" id="Gradient_u1c27"]
+offsets = PackedFloat32Array(0, 0.652174, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.282353, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_op7ga"]
+gradient = SubResource("Gradient_u1c27")
+fill = 1
+fill_from = Vector2(0.496933, 0.493865)
+fill_to = Vector2(0.840491, 0.144172)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1302190645 groups=["player"]]
+script = ExtResource("1_hqtel")
+particals = ExtResource("2_sweqy")
+pocketsand = ExtResource("3_2hs0m")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=286405104]
+position = Vector2(0, 10)
+target_position = Vector2(0, -22)
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1368070324]
+shape = SubResource("RectangleShape2D_q51th")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1770606886]
+zoom = Vector2(3.58, 3.58)
+
+[node name="controller helper" type="Node2D" parent="Camera2D" unique_id=1024060268 node_paths=PackedStringArray("follow_target")]
+position = Vector2(0, 91)
+scale = Vector2(1, 1e-05)
+script = ExtResource("4_q13i1")
+follow_target = NodePath("../../Node2D")
+
+[node name="Node2D" type="Node2D" parent="Camera2D" unique_id=1388802125]
+position = Vector2(0, 91)
+scale = Vector2(1, 1e-05)
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D/Node2D" unique_id=520074468]
+position = Vector2(0, -34)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("4_ivps1")
+script = ExtResource("5_u1c27")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Camera2D/Node2D/Sprite2D" unique_id=2052269905]
+offset_left = -346.0
+offset_top = 36.0
+offset_right = 561.0
+offset_bottom = 118.0
+theme_override_fonts/normal_font = ExtResource("5_urp6f")
+theme_override_font_sizes/normal_font_size = 35
+text = "temp
+"
+scroll_following = true
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="Camera2D/Node2D/Sprite2D" unique_id=177913615 groups=["touch_buttons"]]
+position = Vector2(-10.7143, 110.714)
+scale = Vector2(9.475, 9.475)
+shape = SubResource("RectangleShape2D_pylmc")
+action = "text next"
+
+[node name="sprite handler 2" type="Node2D" parent="Camera2D/Node2D/Sprite2D" unique_id=1826665382]
+position = Vector2(-478.572, 328.571)
+scale = Vector2(9.475, 9.475)
+script = ExtResource("6_bwjto")
+
+[node name="Guy" type="Sprite2D" parent="Camera2D/Node2D/Sprite2D/sprite handler 2" unique_id=900417718]
+position = Vector2(0.28, -21.1058)
+scale = Vector2(-0.12, 0.0668526)
+texture = ExtResource("5_b26j0")
+
+[node name="pocket sand" type="Sprite2D" parent="Camera2D/Node2D/Sprite2D/sprite handler 2" unique_id=475715764]
+visible = false
+position = Vector2(8.28, -19.5466)
+scale = Vector2(0.0431717, 0.0300921)
+texture = ExtResource("6_n7ghd")
+
+[node name="jump up" type="Sprite2D" parent="Camera2D/Node2D/Sprite2D/sprite handler 2" unique_id=1146380812]
+visible = false
+position = Vector2(-2, -24)
+scale = Vector2(-0.0115858, 0.00904953)
+texture = ExtResource("9_n7ghd")
+
+[node name="jump down" type="Sprite2D" parent="Camera2D/Node2D/Sprite2D/sprite handler 2" unique_id=226633950]
+visible = false
+position = Vector2(4.47035e-07, -23)
+rotation = 0.420624
+scale = Vector2(0.0383451, 0.0431894)
+texture = ExtResource("10_ivps1")
+
+[node name="jump down2" type="Sprite2D" parent="Camera2D/Node2D/Sprite2D/sprite handler 2" unique_id=154871060]
+visible = false
+position = Vector2(-1.50772, -23.3698)
+scale = Vector2(0.0316259, 0.0441355)
+texture = ExtResource("10_nvl01")
+
+[node name="Label" type="Label" parent="Camera2D/Node2D/Sprite2D" unique_id=81927718]
+offset_left = 514.286
+offset_top = 89.2857
+offset_right = 554.286
+offset_bottom = 112.286
+text = "(press Y)"
+justification_flags = 162
+
+[node name="Node2D" type="Node2D" parent="." unique_id=2066064950]
+position = Vector2(0, -23)
+script = ExtResource("4_1jxqw")
+
+[node name="pocket sand2" type="Sprite2D" parent="Node2D" unique_id=853294327]
+visible = false
+position = Vector2(13, 0)
+scale = Vector2(0.0431717, 0.0300921)
+texture = ExtResource("5_dw050")
+
+[node name="RayCast2D" type="RayCast2D" parent="Node2D" unique_id=1316426236]
+target_position = Vector2(120, 0)
+collision_mask = 7
+
+[node name="sprite handler" type="Node2D" parent="." unique_id=249432187]
+position = Vector2(0, 10)
+script = ExtResource("4_dw050")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="sprite handler" unique_id=1275648296]
+position = Vector2(-5, -2)
+rotation = 0.610865
+scale = Vector2(1.035, 1.035)
+texture = SubResource("AtlasTexture_q13i1")
+randomness = 1.0
+collision_base_size = 0.1
+process_material = SubResource("ParticleProcessMaterial_pylmc")
+
+[node name="Guy" type="Sprite2D" parent="sprite handler" unique_id=478554034]
+position = Vector2(0.28, -21.1058)
+scale = Vector2(-0.12, 0.0668526)
+texture = ExtResource("5_b26j0")
+
+[node name="pocket sand" type="Sprite2D" parent="sprite handler" unique_id=1314025557]
+visible = false
+position = Vector2(8.28, -19.5466)
+scale = Vector2(0.0431717, 0.0300921)
+texture = ExtResource("8_b26j0")
+
+[node name="jump up" type="Sprite2D" parent="sprite handler" unique_id=1414190079]
+visible = false
+position = Vector2(-2, -24)
+scale = Vector2(-0.0115858, 0.00904953)
+texture = ExtResource("9_n7ghd")
+
+[node name="jump down" type="Sprite2D" parent="sprite handler" unique_id=81429862]
+visible = false
+position = Vector2(4.47035e-07, -23)
+rotation = 0.420624
+scale = Vector2(0.0383451, 0.0431894)
+texture = ExtResource("10_ivps1")
+
+[node name="jump down2" type="Sprite2D" parent="sprite handler" unique_id=1411377014]
+visible = false
+position = Vector2(0, -19)
+scale = Vector2(0.0622463, 0.0431894)
+texture = ExtResource("10_nvl01")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1557099688]
+position = Vector2(-2, -4)
+scale = Vector2(5.01563, 2.82598)
+range_item_cull_mask = 128
+texture = SubResource("GradientTexture2D_op7ga")

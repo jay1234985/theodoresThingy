@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dxd4jnabkrvcp"]
+
+[ext_resource type="Shader" uid="uid://dp2ym7f3pker6" path="res://wingdinggaster.gdshader" id="1_f5wom"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_f5wom")
+shader_parameter/scale = 7.795

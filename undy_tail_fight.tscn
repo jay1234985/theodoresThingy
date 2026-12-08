@@ -1,0 +1,157 @@
+[gd_scene load_steps=21 format=3 uid="uid://drju2rugaa5ek"]
+
+[ext_resource type="Texture2D" uid="uid://cmio5d7eh8gji" path="res://Undertale_(Final)-Beginning_Area.png" id="1_prkvc"]
+[ext_resource type="Texture2D" uid="uid://jt5js8yyogc" path="res://Screenshot 2026-09-26 140710.png" id="2_hhk75"]
+[ext_resource type="Texture2D" uid="uid://7otp3docj8cc" path="res://Toriel_battle.webp" id="2_yac0s"]
+[ext_resource type="SpriteFrames" uid="uid://brkfxo7r08hwp" path="res://flowey.tres" id="3_12jji"]
+[ext_resource type="Texture2D" uid="uid://dsa4c5w2qtyeu" path="res://77159.png" id="3_af1vn"]
+[ext_resource type="FontFile" uid="uid://bmem3tnhgfw2l" path="res://determination.ttf" id="4_a7rot"]
+[ext_resource type="Script" uid="uid://c3k36rl2s48kj" path="res://undy tail animation shiz.gd" id="4_hhk75"]
+[ext_resource type="Texture2D" uid="uid://b2qoub4ivx2sf" path="res://PC _ Computer - Undertale - Miscellaneous - The Human Souls.png" id="4_n1xua"]
+[ext_resource type="FontFile" uid="uid://phqflgnkl38y" path="res://undertale-papyrus-font.otf" id="5_7dfto"]
+[ext_resource type="Texture2D" uid="uid://cav536d2myfs7" path="res://Papyrus_overworld.webp" id="6_6cdu4"]
+[ext_resource type="Script" uid="uid://djf5l1vbdwrs8" path="res://wing_ding.gd" id="7_n1xua"]
+[ext_resource type="SpriteFrames" uid="uid://bf6a706tftju5" path="res://WingDing.tres" id="8_e2uqx"]
+[ext_resource type="Texture2D" uid="uid://unwbvarjc5o8" path="res://asgore.png" id="10_e2uqx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3f161"]
+atlas = ExtResource("1_prkvc")
+region = Rect2(571.505, 5.96101, 89.6265, 97.6082)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afhau"]
+atlas = ExtResource("3_af1vn")
+region = Rect2(20, 450, 237, 104)
+
+[sub_resource type="Gradient" id="Gradient_0ns5e"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yac0s"]
+gradient = SubResource("Gradient_0ns5e")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwmjp"]
+atlas = ExtResource("4_n1xua")
+region = Rect2(5, 398, 16, 16)
+
+[sub_resource type="Gradient" id="Gradient_pwmjp"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.166667, 0.5)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_af1vn"]
+gradient = SubResource("Gradient_pwmjp")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="undy tail fight" type="Node2D"]
+
+[node name="Undertale(final)-beginningArea3" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-0.000244141, 6.10352e-05)
+scale = Vector2(391.835, 391.835)
+texture = SubResource("AtlasTexture_3f161")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="TorielBattle" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(661.39, -62)
+texture = ExtResource("2_yac0s")
+
+[node name="text box sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(178, -64)
+texture = SubResource("AtlasTexture_afhau")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="text box sprite"]
+self_modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+offset_left = -86.0
+offset_top = -45.0
+offset_right = 1854.0
+offset_bottom = 865.0
+scale = Vector2(0.1, 0.1)
+theme_override_fonts/normal_font = ExtResource("4_a7rot")
+theme_override_fonts/italics_font = ExtResource("5_7dfto")
+theme_override_font_sizes/italics_font_size = 150
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
+text = "[i]IM NOT FALLING FOR THAT SHIT[/i]"
+scroll_active = false
+
+[node name="battle box" type="Sprite2D" parent="."]
+position = Vector2(0, 205.44)
+scale = Vector2(0.685, 6.85)
+texture = SubResource("GradientTexture1D_yac0s")
+
+[node name="Sprite2D2" type="Sprite2D" parent="battle box"]
+position = Vector2(123, -12.3)
+rotation = 1.5708
+scale = Vector2(0.1, 10)
+texture = SubResource("GradientTexture1D_yac0s")
+
+[node name="Sprite2D3" type="Sprite2D" parent="battle box"]
+position = Vector2(0, -24.6)
+texture = SubResource("GradientTexture1D_yac0s")
+
+[node name="Sprite2D4" type="Sprite2D" parent="battle box"]
+position = Vector2(-123, -12.3)
+rotation = -1.5708
+scale = Vector2(0.1, 10)
+texture = SubResource("GradientTexture1D_yac0s")
+
+[node name="Screenshot2026-09-26140710" type="Sprite2D" parent="battle box"]
+texture_filter = 1
+position = Vector2(0, 9.125)
+scale = Vector2(1.45985, 0.145985)
+texture = ExtResource("2_hhk75")
+
+[node name="soul" type="Sprite2D" parent="battle box"]
+position = Vector2(0, -12.485)
+scale = Vector2(1.45985, 0.145985)
+texture = SubResource("AtlasTexture_pwmjp")
+
+[node name="flowey" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -46.65)
+scale = Vector2(1.33, 1.33)
+sprite_frames = ExtResource("3_12jji")
+animation = &"tweek"
+script = ExtResource("4_hhk75")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="flowey"]
+
+[node name="PapyrusOverworld" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-703.94, -32)
+scale = Vector2(2.035, 2.035)
+texture = ExtResource("6_6cdu4")
+
+[node name="wing ding" type="Sprite2D" parent="."]
+position = Vector2(-289, 112)
+scale = Vector2(5.5458, 5.5458)
+texture = SubResource("GradientTexture2D_af1vn")
+script = ExtResource("7_n1xua")
+
+[node name="wing ding" type="AnimatedSprite2D" parent="wing ding"]
+self_modulate = Color(0, 1, 0, 1)
+scale = Vector2(0.064914, 0.064914)
+sprite_frames = ExtResource("8_e2uqx")
+frame_progress = 0.239465
+
+[node name="Asgore" type="Sprite2D" parent="."]
+position = Vector2(1073.43, 128)
+scale = Vector2(1.205, 1.205)
+texture = ExtResource("10_e2uqx")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -412.0
+offset_top = -327.0
+offset_right = -138.0
+offset_bottom = -252.0
+scale = Vector2(3.03, 3.03)
+text = "unfinished easter egg
+aint working yet please press home
+to restart level"
+horizontal_alignment = 1

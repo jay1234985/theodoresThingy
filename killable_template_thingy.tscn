@@ -1,0 +1,74 @@
+[gd_scene load_steps=8 format=3 uid="uid://dgvetmbpmb3j0"]
+
+[ext_resource type="Script" uid="uid://dtn8x05iuxrl5" path="res://killable_template_thingy.gd" id="1_g4cyv"]
+[ext_resource type="Texture2D" uid="uid://d05ie2witdqc8" path="res://evil guy.png" id="2_g4cyv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bib0y"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_g4cyv"]
+polygon = PackedVector2Array(10, 10, 10, -10, -10, -10, -10, 10, -0.221947, 10)
+
+[sub_resource type="SeparationRayShape2D" id="SeparationRayShape2D_usgn1"]
+length = 12.0
+
+[sub_resource type="SeparationRayShape2D" id="SeparationRayShape2D_g4cyv"]
+length = 18.679
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4cyv"]
+size = Vector2(24, 20)
+
+[node name="killable template thingy" type="CharacterBody2D" groups=["killable"]]
+collision_layer = 135
+collision_mask = 135
+script = ExtResource("1_g4cyv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["killable"]]
+shape = SubResource("RectangleShape2D_bib0y")
+
+[node name="Screenshot2024-08-06131428" type="Sprite2D" parent="CollisionShape2D" groups=["killable"]]
+texture_repeat = 2
+position = Vector2(7.30157e-07, 0.236618)
+scale = Vector2(0.0306749, 0.0204732)
+texture = ExtResource("2_g4cyv")
+region_rect = Rect2(-211.66, -59.12, 262.35, 105.25)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="CollisionShape2D"]
+occluder = SubResource("OccluderPolygon2D_g4cyv")
+occluder_light_mask = 7
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 11
+collision_mask = 11
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+rotation = -1.5708
+shape = SubResource("SeparationRayShape2D_usgn1")
+
+[node name="Area2D4" type="Area2D" parent="."]
+rotation = -1.5708
+scale = Vector2(0.835, 1)
+collision_layer = 11
+collision_mask = 11
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D4"]
+rotation = -1.5708
+shape = SubResource("SeparationRayShape2D_usgn1")
+
+[node name="Area2D2" type="Area2D" parent="."]
+collision_layer = 11
+collision_mask = 11
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+rotation = -0.610865
+shape = SubResource("SeparationRayShape2D_g4cyv")
+
+[node name="Area2D3" type="Area2D" parent="."]
+collision_layer = 11
+collision_mask = 11
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3"]
+shape = SubResource("RectangleShape2D_g4cyv")
+
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]
+[connection signal="body_entered" from="Area2D3" to="." method="_on_area_2d_2_body_entered"]
+[connection signal="body_entered" from="Area2D3" to="." method="_on_area_2d_3_body_entered"]

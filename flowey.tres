@@ -1,0 +1,37 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://brkfxo7r08hwp"]
+
+[ext_resource type="Texture2D" uid="uid://b43lsik2fmll7" path="res://tumblr_o2v88toSwZ1umsmpio1_540.png" id="1_gtoy1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acuo3"]
+atlas = ExtResource("1_gtoy1")
+region = Rect2(128, 105, 96, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtoy1"]
+atlas = ExtResource("1_gtoy1")
+region = Rect2(128, 105, 96, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwglf"]
+atlas = ExtResource("1_gtoy1")
+region = Rect2(128, 202, 96, 98)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acuo3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtoy1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwglf")
+}],
+"loop": 0,
+"name": &"tweek",
+"speed": 5.0
+}]

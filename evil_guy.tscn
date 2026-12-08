@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dy6yme6lt0i8d"]
+
+[ext_resource type="Script" uid="uid://bmb881ejnv8q7" path="res://evil_guy.gd" id="1_f1hi6"]
+[ext_resource type="Texture2D" uid="uid://d05ie2witdqc8" path="res://evil guy.png" id="2_le2ic"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6lkw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ovtm7"]
+size = Vector2(5, 5)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_e7sm7"]
+polygon = PackedVector2Array(10, 10, 10, -10, -10, -10, -10, 10, -0.221947, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c48he"]
+size = Vector2(24, 18)
+
+[node name="evil_guy" type="CharacterBody2D" unique_id=712860672 node_paths=PackedStringArray("area", "shape_cast", "sprite")]
+script = ExtResource("1_f1hi6")
+area = NodePath("Area2D")
+shape_cast = NodePath("CollisionShape2D/Screenshot2024-08-06131428/ShapeCast2D")
+sprite = NodePath("CollisionShape2D/Screenshot2024-08-06131428")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1213613331 groups=["killable"]]
+shape = SubResource("RectangleShape2D_i6lkw")
+
+[node name="Screenshot2024-08-06131428" type="Sprite2D" parent="CollisionShape2D" unique_id=1989821942 groups=["killable"]]
+texture_repeat = 2
+position = Vector2(7.30157e-07, 0.236618)
+scale = Vector2(0.0306749, 0.0204732)
+texture = ExtResource("2_le2ic")
+region_rect = Rect2(-211.66, -59.12, 262.35, 105.25)
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="CollisionShape2D/Screenshot2024-08-06131428" unique_id=152756220]
+position = Vector2(-2.3803079e-05, -11.55745)
+scale = Vector2(32.599945, 48.84434)
+shape = SubResource("RectangleShape2D_ovtm7")
+target_position = Vector2(10, 10)
+collision_mask = 2
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="CollisionShape2D" unique_id=1543882433]
+occluder = SubResource("OccluderPolygon2D_e7sm7")
+occluder_light_mask = 7
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1084324916]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2074325723]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_c48he")

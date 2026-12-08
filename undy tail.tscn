@@ -1,0 +1,87 @@
+[gd_scene load_steps=10 format=3 uid="uid://l1gwevehjtku"]
+
+[ext_resource type="Texture2D" uid="uid://b43lsik2fmll7" path="res://tumblr_o2v88toSwZ1umsmpio1_540.png" id="1_rq7t0"]
+[ext_resource type="Texture2D" uid="uid://dsa4c5w2qtyeu" path="res://77159.png" id="2_omo6r"]
+[ext_resource type="Texture2D" uid="uid://cmio5d7eh8gji" path="res://Undertale_(Final)-Beginning_Area.png" id="3_on4k3"]
+[ext_resource type="Texture2D" uid="uid://r7tyx0vjn5lr" path="res://undertailguy.webp" id="4_dgjo0"]
+[ext_resource type="Script" uid="uid://c50rnke0wy2nk" path="res://undytailplayer.gd" id="4_omo6r"]
+[ext_resource type="Script" uid="uid://b5p8xnivty0a1" path="res://undytailllevel trasistion.gd" id="4_on4k3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omo6r"]
+atlas = ExtResource("3_on4k3")
+region = Rect2(571.505, 5.96101, 89.6265, 97.6082)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dgjo0"]
+size = Vector2(50.3303, 20)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_on4k3"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Undertale(final)-beginningArea3" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-0.000244141, 6.10352e-05)
+scale = Vector2(391.835, 391.835)
+texture = SubResource("AtlasTexture_omo6r")
+
+[node name="TumblrO2v88ToSwZ1Umsmpio1540" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(309, 138)
+texture = ExtResource("1_rq7t0")
+
+[node name="77159" type="Sprite2D" parent="."]
+position = Vector2(223, 386)
+scale = Vector2(0.666352, 0.509009)
+texture = ExtResource("2_omo6r")
+
+[node name="Undertale(final)-beginningArea" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(24, 1.13687e-13)
+scale = Vector2(7.57, 7.57)
+texture = ExtResource("3_on4k3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Undertale(final)-beginningArea"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Undertale(final)-beginningArea/StaticBody2D"]
+position = Vector2(0, -1.50181e-14)
+build_mode = 1
+polygon = PackedVector2Array(-59.9736, 29.9868, -59.9736, -50.0661, -100, -50.0661, -100, -70.0132, -279.921, -70.1453, -280.053, -49.934, -319.947, -50.0661, -320.872, 50.0661, -301.189, 50.8587, -300.264, 68.8243, -281.506, 69.4848, -281.506, 89.432, -261.691, 90.6209, -258.785, 109.511, -121.268, 108.851, -117.966, 90.6209, -101.057, 90.3567, -99.4716, 70.2774, 315.984, 70.0132, 315.984, 68.9564, 317.966, 68.9564, 317.966, 68.0317, 319.022, 68.0317, 319.022, 66.0502, 319.947, 66.0502, 320.079, 29.9868, 302.378, 29.9868, 298.943, 26.0238, 298.019, -93.6592, 257.332, -93.2629, 257.067, 26.0238, 251.651, 30.1189)
+
+[node name="Area2D" type="Area2D" parent="Undertale(final)-beginningArea"]
+position = Vector2(277.675, 21.1361)
+script = ExtResource("4_on4k3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Undertale(final)-beginningArea/Area2D"]
+position = Vector2(-0.198181, 0)
+shape = SubResource("RectangleShape2D_dgjo0")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+position = Vector2(-1441, -53)
+scale = Vector2(0.765, 0.765)
+script = ExtResource("4_omo6r")
+
+[node name="Undertailguy" type="Sprite2D" parent="CharacterBody2D"]
+texture = ExtResource("4_dgjo0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+scale = Vector2(7.625, 7.625)
+shape = SubResource("CapsuleShape2D_on4k3")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+zoom = Vector2(0.525, 0.525)
+
+[node name="Label" type="Label" parent="CharacterBody2D"]
+offset_left = -452.288
+offset_top = -807.843
+offset_right = -285.288
+offset_bottom = -784.843
+scale = Vector2(5.31, 5.31)
+text = "unfinished easter egg"
+
+[node name="Undertale(final)-beginningArea2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(2115, -568)
+scale = Vector2(7.57, 7.57)
+texture = SubResource("AtlasTexture_omo6r")
+
+[connection signal="area_entered" from="Undertale(final)-beginningArea/Area2D" to="Undertale(final)-beginningArea/Area2D" method="_on_area_entered"]

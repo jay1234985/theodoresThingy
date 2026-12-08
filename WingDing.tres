@@ -1,0 +1,30 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bf6a706tftju5"]
+
+[ext_resource type="Texture2D" uid="uid://c4u8ioody00ur" path="res://Mysteryman_screenshot_upside_down.webp" id="1_r0a3v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85wel"]
+atlas = ExtResource("1_r0a3v")
+region = Rect2(45, 0, 295, 527)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yw88w"]
+atlas = ExtResource("1_r0a3v")
+region = Rect2(340, 0, 295, 527)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85wel")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw88w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

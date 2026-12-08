@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://c8sm762so62d7"]
+
+[ext_resource type="Script" uid="uid://dirc0gpdwq1f5" path="res://death handdler.gd" id="1_6bi5g"]
+[ext_resource type="Texture2D" uid="uid://w7qigjgm47bv" path="res://death.png" id="2_y0ggs"]
+[ext_resource type="Texture2D" uid="uid://bt4jd5awjts3f" path="res://button.png" id="3_hhlqb"]
+[ext_resource type="Texture2D" uid="uid://b1667q4pacdvp" path="res://button hilight.png" id="4_s44ck"]
+[ext_resource type="Script" uid="uid://5mv72dvk32dn" path="res://respawn button.gd" id="4_y0ggs"]
+[ext_resource type="LabelSettings" uid="uid://cj87fg8n75kls" path="res://text.tres" id="5_hhlqb"]
+[ext_resource type="Script" uid="uid://b53at3i7repph" path="res://level_select_button.gd" id="6_f562y"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_f562y"]
+font_size = 76
+font_color = Color(0, 0, 0, 1)
+
+[node name="death screen" type="Node2D" unique_id=1270855650]
+script = ExtResource("1_6bi5g")
+
+[node name="Death" type="Sprite2D" parent="." unique_id=867421404]
+texture = ExtResource("2_y0ggs")
+
+[node name="level select" type="TextureButton" parent="Death" unique_id=1257277589]
+offset_left = -438.0
+offset_top = 165.0
+offset_right = -260.0
+offset_bottom = 256.0
+focus_neighbor_top = NodePath("../TextureButton")
+focus_behavior_recursive = 2
+texture_normal = ExtResource("3_hhlqb")
+texture_focused = ExtResource("4_s44ck")
+stretch_mode = 0
+script = ExtResource("6_f562y")
+
+[node name="Label" type="Label" parent="Death/level select" unique_id=11393999]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 7.0
+offset_right = 162.0
+offset_bottom = 84.0
+text = "level 
+select"
+label_settings = ExtResource("5_hhlqb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Death" unique_id=1347271020]
+offset_left = 35.0
+offset_top = 91.0
+offset_right = 549.0
+offset_bottom = 306.0
+text = "ligma"
+label_settings = SubResource("LabelSettings_f562y")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureButton" type="TextureButton" parent="Death" unique_id=856613474]
+self_modulate = Color(0, 1, 0, 1)
+offset_left = -445.0
+offset_top = 30.0
+offset_right = -250.0
+offset_bottom = 121.0
+focus_neighbor_bottom = NodePath("../level select")
+texture_normal = ExtResource("3_hhlqb")
+texture_focused = ExtResource("4_s44ck")
+stretch_mode = 0
+script = ExtResource("4_y0ggs")
+
+[node name="Label" type="Label" parent="Death/TextureButton" unique_id=1283709479]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 17.0
+offset_right = 181.0
+offset_bottom = 71.0
+text = "respawn"
+label_settings = ExtResource("5_hhlqb")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=641414159]
+
+[connection signal="pressed" from="Death/level select" to="Death/level select" method="_on_pressed"]
+[connection signal="pressed" from="Death/TextureButton" to="Death/TextureButton" method="_on_pressed"]

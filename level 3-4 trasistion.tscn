@@ -1,0 +1,111 @@
+[gd_scene load_steps=12 format=3 uid="uid://bvmq863t14o65"]
+
+[ext_resource type="Script" uid="uid://oa2d1ggtjg3k" path="res://text_handler.gd" id="1_i6u5d"]
+[ext_resource type="LabelSettings" uid="uid://cj87fg8n75kls" path="res://text.tres" id="2_s7qep"]
+[ext_resource type="PackedScene" uid="uid://bmyyakf0namy5" path="res://car.tscn" id="3_p6m07"]
+[ext_resource type="Texture2D" uid="uid://sqrr76twgow4" path="res://guy.webp" id="3_s7qep"]
+[ext_resource type="Script" uid="uid://c35n2w3swfo22" path="res://goober.gd" id="5_p6m07"]
+[ext_resource type="Script" uid="uid://b2e0vsgitff3h" path="res://goober2.gd" id="6_q24dm"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_q24dm"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_i6u5d"]
+viewport_path = NodePath("MeshInstance3D/SubViewportContainer/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7qep"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_i6u5d")
+
+[sub_resource type="QuadMesh" id="QuadMesh_s7qep"]
+size = Vector2(16, 9)
+
+[sub_resource type="Environment" id="Environment_i6u5d"]
+glow_enabled = true
+glow_bloom = 0.2
+glow_blend_mode = 1
+fog_enabled = true
+fog_light_color = Color(0, 0, 0, 1)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.87617)
+current = true
+fov = 135.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Camera3D"]
+omni_range = 22.3946
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.977052, 0)
+shape = SubResource("WorldBoundaryShape3D_q24dm")
+
+[node name="car" parent="." instance=ExtResource("3_p6m07")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 81.914, 0.523, 1.616)
+joke = true
+controllable = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_s7qep")
+mesh = SubResource("QuadMesh_s7qep")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MeshInstance3D"]
+offset_left = 3079.84
+offset_right = 4231.84
+offset_bottom = 648.0
+
+[node name="SubViewport" type="SubViewport" parent="MeshInstance3D/SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+size_2d_override = Vector2i(1360, 768)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="ColorRect" type="ColorRect" parent="MeshInstance3D/SubViewportContainer/SubViewport"]
+offset_right = 1388.89
+offset_bottom = 923.365
+color = Color(0, 0, 0, 1)
+
+[node name="Node2D" type="Node2D" parent="MeshInstance3D/SubViewportContainer/SubViewport"]
+position = Vector2(676.647, 348.444)
+
+[node name="text handler" type="Node2D" parent="MeshInstance3D/SubViewportContainer/SubViewport/Node2D" node_paths=PackedStringArray("label1", "label2", "car")]
+script = ExtResource("1_i6u5d")
+label1 = NodePath("../../Label")
+label2 = NodePath("../../Label2")
+car = NodePath("../../../../../car")
+next_scene_path = "uid://c3vcrav3rs04q"
+
+[node name="Guy" type="Sprite2D" parent="MeshInstance3D/SubViewportContainer/SubViewport/Node2D/text handler"]
+visible = false
+position = Vector2(0.0915527, 5)
+scale = Vector2(0.652072, 0.169591)
+texture = ExtResource("3_s7qep")
+
+[node name="Label" type="Label" parent="MeshInstance3D/SubViewportContainer/SubViewport" node_paths=PackedStringArray("thinger")]
+self_modulate = Color(1, 0, 0, 1)
+offset_left = 356.633
+offset_top = 282.768
+offset_right = 548.633
+offset_bottom = 319.768
+scale = Vector2(3.335, 3.335)
+text = "You died"
+label_settings = ExtResource("2_s7qep")
+script = ExtResource("5_p6m07")
+thinger = NodePath("../Node2D/text handler")
+
+[node name="Label2" type="Label" parent="MeshInstance3D/SubViewportContainer/SubViewport"]
+offset_left = 802.633
+offset_top = 282.768
+offset_right = 994.633
+offset_bottom = 319.768
+scale = Vector2(1e-05, 3.335)
+pivot_offset = Vector2(192, 0)
+text = "JK  Lmao"
+label_settings = ExtResource("2_s7qep")
+script = ExtResource("6_q24dm")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_i6u5d")
