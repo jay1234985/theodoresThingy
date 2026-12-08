@@ -99,7 +99,7 @@ func _physics_process(delta: float) -> void:
 			
 	
 	# temp debug label leave here and yes its named  debug lable
-	$"Camera2D/CanvasLayer/debug lable".text = "coyote time frame counter = " + str(coyote_time_counter) + "\n airborn = " + str(airborn) + "\n jump buffer counter = " + str(jump_buffer_counter) + "\n wants jump = " + str(wants_jump) + "\n velosity " + str(velocity) 
+	# $"Camera2D/CanvasLayer/debug lable".text = "coyote time frame counter = " + str(coyote_time_counter) + "\n airborn = " + str(airborn) + "\n jump buffer counter = " + str(jump_buffer_counter) + "\n wants jump = " + str(wants_jump) + "\n velosity " + str(velocity) 
 	# Add the gravity and do some of the climbing stuffs.
 	if not is_on_floor():
 		if climbDetector.has_overlapping_bodies():

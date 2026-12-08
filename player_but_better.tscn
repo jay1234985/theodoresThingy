@@ -153,6 +153,7 @@ anchor_right = 1.0
 grow_horizontal = 2
 
 [node name="debug lable" type="Label" parent="Camera2D/CanvasLayer" unique_id=220506992]
+visible = false
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
