@@ -152,6 +152,15 @@ anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
 
+[node name="debug lable" type="Label" parent="Camera2D/CanvasLayer" unique_id=220506992]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 22.0
+grow_horizontal = 0
+text = "test"
+
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1220695959]
 position = Vector2(0, 10)
 target_position = Vector2(0, -22)

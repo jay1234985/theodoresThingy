@@ -33,7 +33,8 @@ SM="*res://scene_manager.gd"
 [display]
 
 window/stretch/mode="viewport"
-window/stretch/aspect="ignore"
+window/stretch/aspect="keep_height"
+window/vsync/vsync_mode=0
 
 [global_group]
 
@@ -41,6 +42,10 @@ killable=""
 player=""
 camera_group=""
 touch_buttons=""
+
+[gui]
+
+theme/custom_font="uid://bmem3tnhgfw2l"
 
 [input]
 
@@ -164,4 +169,5 @@ pointing/emulate_mouse_from_touch=false
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 textures/vram_compression/import_etc2_astc=true

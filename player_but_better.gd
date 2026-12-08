@@ -1,7 +1,13 @@
 extends CharacterBody2D
 var climbing = false
 var jumping = false
+var airborn = false
+var wants_jump = false
 const SPEED = 300.0
+@export var coyote_time_frames = 10
+var coyote_time_counter = 0
+@export var jump_buffer_frames = 10
+var jump_buffer_counter = 0
 @export var health = 3.0
 @export var max_health = 3.0
 @export var airSpeed = 1200.0
@@ -56,19 +62,44 @@ func _ready() -> void:
 		position.y -= 100
 	hurt(0)
 func _physics_process(delta: float) -> void:
+	# jump buffer stuffs
+	if Input.is_action_pressed("ui_accept") or Input.is_action_pressed("jump"):
+		jump_buffer_counter = jump_buffer_frames
+	if jump_buffer_counter > 0:
+		jump_buffer_counter -= 1
+		wants_jump = true
+	else:
+		wants_jump = false
+	
+	# coyote time shiz
+	if not is_on_floor() and not climbing:
+		if coyote_time_counter <= coyote_time_frames - 1:
+			coyote_time_counter += 1
+		else: 
+			airborn = true  
+	else:
+		airborn = false
+		coyote_time_counter = 0 
 	#climbing phy
 	if climbing:
 		if not climbDetector.has_overlapping_bodies():
 			climbing = false
 			jumping = true
-		if Input.is_action_just_pressed("ui_accept") and not jumping or Input.is_action_just_pressed("jump") and not jumping:
-			velocity.y += JUMP_VELOCITY
+			airborn = true
+		if wants_jump and not airborn:
+			wants_jump = false
+			jump_buffer_counter = 0
+			velocity.y = max(velocity.y + JUMP_VELOCITY, -1000)
 			if spritehandler.fliped:
 				goob = 1
 			else:
 				goob = -1
 			velocity.x = walljump_velocity * goob
 			spritehandler.fliped = not spritehandler.fliped
+			
+	
+	# temp debug label leave here and yes its named  debug lable
+	$"Camera2D/CanvasLayer/debug lable".text = "coyote time frame counter = " + str(coyote_time_counter) + "\n airborn = " + str(airborn) + "\n jump buffer counter = " + str(jump_buffer_counter) + "\n wants jump = " + str(wants_jump) + "\n velosity " + str(velocity) 
 	# Add the gravity and do some of the climbing stuffs.
 	if not is_on_floor():
 		if climbDetector.has_overlapping_bodies():
@@ -79,11 +110,15 @@ func _physics_process(delta: float) -> void:
 			velocity += get_gravity() * delta
 	else:
 		jumping = false
+	
 	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and not jumping and not climbing or Input.is_action_just_pressed("jump") and not jumping and not climbing:
+	if wants_jump and not airborn and not climbing:
 		velocity.y = JUMP_VELOCITY
 		climbing = false
 		jumping = true
+		airborn = true
+		wants_jump = false
+		jump_buffer_counter = 0
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("ui_left", "ui_right")
@@ -122,4 +157,3 @@ func _physics_process(delta: float) -> void:
 		camera.position_smoothing_speed = 10
 		camera.position.y = clamp(velocity.y, 0,350) / camera_sens
 		camera.position.x = clamp(velocity.x,-175,175) / camera_sens
-		heart_container
